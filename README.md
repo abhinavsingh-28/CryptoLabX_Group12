@@ -25,6 +25,7 @@
   - [Assignment 4 — Shift Cipher Cryptanalysis](#assignment-4--shift-cipher-cryptanalysis)
   - [Assignment 5 — Monoalphabetic Substitution Cryptanalysis](#assignment-5--monoalphabetic-substitution-cryptanalysis)
   - [Assignment 6 — Vigenère Cipher Cryptanalysis](#assignment-6--vigenère-cipher-cryptanalysis)
+  - [Cryptographic Prime Generation Using Miller–Rabin (512-bit)](#cryptographic-prime-generation-using-miller-rabin-512-bit)
 - [How to Run](#-how-to-run)
 - [Technology Stack](#-technology-stack)
 - [Code Statistics](#-code-statistics)
@@ -329,6 +330,31 @@ python3 main.py
 ```
 
 > 📄 Detailed docs: [`attacks/vigenere_cryptanalysis/README.md`](attacks/vigenere_cryptanalysis/README.md)
+
+---
+
+### Cryptographic Prime Generation Using Miller–Rabin (512-bit)
+
+**Objective:** Generate a cryptographically secure 512-bit probable prime using the Miller–Rabin primality test, implement fast small-prime pre-filtering, and verify primality through multiple independent algorithms and trusted libraries.
+
+| Component | Description |
+|---|---|
+| `modern/prime_generator.py` | Core 512-bit odd candidate generator, Miller–Rabin test with round tracing, small-prime sieve (<1000), Solovay–Strassen, Lucas–Selfridge, Baillie–PSW, SymPy & OpenSSL verifiers |
+| `math/prime_generation.py` | Mathematical namespace wrapper for prime generation routines |
+| `prime_generation_assignment.py` | Full interactive demonstration runner, metrics logger, and formatted report generator |
+| `miller_rabin_assignment.py` | Convenient alias CLI runner |
+| `tests/test_prime_generation.py` | Unit test suite covering candidate properties, Carmichael numbers (561, 1105, 1729), sieve, and independent verifiers |
+| `outputs/prime_generation_output.txt` | Detailed execution transcript with experimental tables, bit traces, and multi-trial benchmarks |
+| `Prime_Generation_Report.md` | Formal laboratory report detailing methodology, parameter table, and verification proofs |
+
+**Run:**
+```bash
+# Run the 512-bit prime generation experiment & verification demo
+python3 prime_generation_assignment.py
+
+# Run all unit tests
+python3 -m unittest discover tests
+```
 
 ---
 
